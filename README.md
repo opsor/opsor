@@ -17,7 +17,7 @@
 
 <table width="100%">
 <tr>
-<td align="center" width="25%"><h2>6</h2><sub>products built</sub></td>
+<td align="center" width="25%"><h2>7</h2><sub>products built</sub></td>
 <td align="center" width="25%"><h2>184</h2><sub>automated tests in one product</sub></td>
 <td align="center" width="25%"><h2>24/7</h2><sub>unattended by design</sub></td>
 <td align="center" width="25%"><h2>Auto</h2><sub>updating desktop apps</sub></td>
@@ -94,6 +94,7 @@ Most custom software arrives half-finished: no installer, no error handling, no 
 
 | | Product | Type | Highlights |
 | :-: | :-- | :-- | :-- |
+| <img src="assets/logo-one.svg" width="44" /> | **[one](https://github.com/opsor/one-releases)** | AI hub for Windows | Every model and coding agent in one window: Claude Code, Codex, Antigravity and 90 providers, auto-routing, undo for agent edits |
 | <img src="assets/logo-afk.svg" width="44" /> | **AFK** | Multi-account automation | Any number of accounts from one window. Self-care, recovery, safe-logout, instant alerts |
 | <img src="assets/logo-pilot.svg" width="44" /> | **Pilot** | Swarm controller | One brain and a lease-based task queue that builds a schematic across many bots |
 | <img src="assets/logo-mas.svg" width="44" /> | **MAS** | Team operations terminal | Millisecond scheduling, encrypted credentials, tamper-evident audit ledger, 184 tests |
