@@ -94,7 +94,7 @@ Most custom software arrives half-finished: no installer, no error handling, no 
 
 | | Product | Type | Highlights |
 | :-: | :-- | :-- | :-- |
-| <img src="assets/logo-one.svg" width="44" /> | **[one](https://github.com/opsor/one-releases)** | AI hub for Windows | Every model and coding agent in one window: Claude Code, Codex, Antigravity and 90 providers, auto-routing, undo for agent edits |
+| <img src="assets/logo-one.svg" width="44" /> | **[one](https://github.com/opsor/one-releases)** | AI hub for Windows | Every model and coding agent in one window: Claude Code, Codex, Antigravity and 90+ providers, auto-routing, undo for agent edits, a second brain of your memory and projects, and Bruno the bear as its mascot |
 | <img src="assets/logo-afk.svg" width="44" /> | **AFK** | Multi-account automation | Any number of accounts from one window. Self-care, recovery, safe-logout, instant alerts |
 | <img src="assets/logo-pilot.svg" width="44" /> | **Pilot** | Swarm controller | One brain and a lease-based task queue that builds a schematic across many bots |
 | <img src="assets/logo-mas.svg" width="44" /> | **MAS** | Team operations terminal | Millisecond scheduling, encrypted credentials, tamper-evident audit ledger, 184 tests |
