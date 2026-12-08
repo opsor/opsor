@@ -1,7 +1,7 @@
 <!--
   PRODUCT README TEMPLATE (v3)
 
-  Follows the shared README structure used by one, pilot, bat, add and trade.
+  The structure the product READMEs follow.
 
   How to use:
   1. Copy this file to the project root as README.md and replace every {{PLACEHOLDER}}.
@@ -9,10 +9,13 @@
      distinctive views, 1440x900, purely fictional demo data (no real names, accounts,
      servers, IPs, paths with a user name, balances or tokens).
   3. Drop sections that do not apply: Screenshots (no UI), Configuration (no .env.example),
-     Architecture (single process), License (no LICENSE file).
-  4. Badges are plain shields.io text badges, colour 18181b on label 09090b, no logos.
-  5. Every command and path must work as written; every feature must be verifiable in code.
-  6. No emojis, no marketing fluff, no "Made with love" footers. Keep it under ~250 lines.
+     Architecture (single process), Documentation (no docs/ pages), Disclaimer (nothing to
+     disclaim), License (no LICENSE file).
+  4. Badges are plain flat-square shields.io text badges in neutral greys (colour 18181b,
+     label 09090b), no logos.
+  5. Feature bullets use one lead-in style: **Name.** followed by one factual sentence.
+  6. Every command and path must work as written; every feature must be verifiable in code.
+  7. No emojis, no marketing fluff, no "Made with love" footers. Keep it under ~250 lines.
   Delete this comment when done.
 -->
 
@@ -21,9 +24,9 @@
 <h1 align="center">{{NAME}}</h1>
 <p align="center">{{ONE_LINE_VALUE_PROPOSITION}}</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-18181b?labelColor=09090b" alt="Platform: Windows 10 and 11">
-  <img src="https://img.shields.io/badge/{{STACK}}-{{VERSION}}-18181b?labelColor=09090b" alt="{{STACK}} {{VERSION}}">
-  <img src="https://img.shields.io/badge/license-{{LICENSE}}-18181b?labelColor=09090b" alt="License: {{LICENSE}}">
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-18181b?style=flat-square&labelColor=09090b" alt="Platform: Windows 10 and 11">
+  <img src="https://img.shields.io/badge/{{STACK}}-{{VERSION}}-18181b?style=flat-square&labelColor=09090b" alt="{{STACK}} {{VERSION}}">
+  <img src="https://img.shields.io/badge/license-{{LICENSE}}-18181b?style=flat-square&labelColor=09090b" alt="License: {{LICENSE}}">
 </p>
 
 ## Overview
@@ -114,6 +117,10 @@ flowchart LR
   server --> external["{{EXTERNAL_API}}"]
 ```
 
+## Documentation
+
+Longer guides live in `docs/`: [{{GUIDE_TITLE}}](docs/{{GUIDE}}.md) covers {{WHAT_IT_COVERS}}.
+
 ## Security
 
 {{ONE_SHORT_PARAGRAPH: PROCESS HARDENING, WHERE SECRETS LIVE, HOW TO REPORT ISSUES (POINT TO SECURITY.md IF IT EXISTS).}}
@@ -126,6 +133,10 @@ flowchart LR
 | `npm run build` | {{WHAT_IT_DOES}} |
 | `npm run lint` | {{WHAT_IT_DOES}} |
 | `npm test` | {{WHAT_IT_DOES}} |
+
+## Disclaimer
+
+{{NAME}} is an independent project, not affiliated with {{THIRD_PARTY}}. {{USAGE_CAVEAT}}
 
 ## License
 
