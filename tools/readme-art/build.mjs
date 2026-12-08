@@ -1,16 +1,11 @@
 // Renders the hero banners and flow diagrams still used by the AFK and MAS READMEs, and the profile hero.
-// Usage: npm install && OPSOR_REPOS=<folder with the checkouts> npm run build
+// Usage: npm install && OPSOR_REPOS=<folder with the checkouts> npm run build [opsor|afk|mas]
 import { Resvg } from '@resvg/resvg-js'
 import fs from 'node:fs'
 import path from 'node:path'
+import { repos } from './repos.mjs'
 
-const ROOT = process.env.OPSOR_REPOS
-if (!ROOT) throw new Error('Set OPSOR_REPOS to the folder that holds the product checkouts (one folder per repo)')
-const REPOS = {
-  opsor: ROOT + '/opsor',
-  afk: ROOT + '/afk',
-  mas: ROOT + '/mas',
-}
+const REPOS = repos(['opsor', 'afk', 'mas'])
 
 const FONT = "Segoe UI, Inter, Arial, sans-serif"
 const MONO = "Cascadia Mono, Consolas, monospace"
@@ -144,14 +139,8 @@ function artOpsor(t) {
   const cx = 986
   const cy = 220
   const avatar = fs.readFileSync(REPOS.opsor + '/assets/avatar.jpg').toString('base64')
-  const orbit = [
-    { a: -150, f: 'afk', n: 'AFK' },
-    { a: -90, f: 'pilot', n: 'PILOT' },
-    { a: -30, f: 'mas', n: 'MAS' },
-    { a: 30, f: 'bat', n: 'BAT' },
-    { a: 90, f: 'add', n: 'ADD' },
-    { a: 150, f: 'trade', n: 'TRADE' },
-  ]
+  const products = ['one', 'mas', 'bat', 'add', 'trade', 'afk', 'pilot']
+  const orbit = products.map((f, i) => ({ a: -90 + (i * 360) / products.length, f, n: f.toUpperCase() }))
   const RX = 205
   const RY = 158
   const sat = orbit
@@ -241,7 +230,7 @@ const heroes = {
     title: 'opsor',
     tagline: ['Software that works', 'while you don’t.'],
     sub: ['Quiet, precise automation.', 'Built to run, built to last.'],
-    pillItems: ['OPEN FOR COMMISSIONS', '6 PRODUCTS BUILT'],
+    pillItems: ['OPEN FOR COMMISSIONS', '7 PRODUCTS BUILT'],
     logo: REPOS.opsor + '/assets/mark.svg',
     noRing: true,
   }, artOpsor(THEMES.opsor), 986),
