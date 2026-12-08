@@ -1,13 +1,9 @@
 // Generates the AFK and MAS README.md files from one structure.
 // Usage: node readmes.mjs   (after `npm run build` has produced docs/brand/hero.png and flow.png)
 import fs from 'node:fs'
+import { repos } from './repos.mjs'
 
-const ROOT = process.env.OPSOR_REPOS
-if (!ROOT) throw new Error('Set OPSOR_REPOS to the folder that holds the product checkouts (one folder per repo)')
-const REPOS = {
-  afk: ROOT + '/afk',
-  mas: ROOT + '/mas',
-}
+const REPOS = repos(['afk', 'mas'])
 
 const T = {
   afk: { c: 'a1a1aa', dark: '18181b', light: 'fafafa', label: '09090b' },

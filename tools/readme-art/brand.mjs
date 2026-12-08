@@ -3,17 +3,9 @@
 import { Resvg } from '@resvg/resvg-js'
 import fs from 'node:fs'
 import path from 'node:path'
+import { repos } from './repos.mjs'
 
-const ROOT = process.env.OPSOR_REPOS
-if (!ROOT) throw new Error('Set OPSOR_REPOS to the folder that holds the product checkouts (one folder per repo)')
-const REPOS = {
-  opsor: ROOT + '/opsor',
-  pilot: ROOT + '/pilot',
-  mas: ROOT + '/mas',
-  bat: ROOT + '/bat',
-  add: ROOT + '/add',
-  trade: ROOT + '/trade',
-}
+const REPOS = repos(['opsor', 'pilot', 'mas', 'bat', 'add', 'trade'])
 
 // Marks are drawn in a 64 x 64 box, white, like AFK's logo.svg.
 const MARKS = {

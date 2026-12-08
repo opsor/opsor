@@ -5,17 +5,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { execSync } from 'node:child_process'
+import { repos } from './repos.mjs'
 
-const ROOT = process.env.OPSOR_REPOS
-if (!ROOT) throw new Error('Set OPSOR_REPOS to the folder that holds the product checkouts (one folder per repo)')
-const REPOS = {
-  afk: ROOT + '/afk',
-  pilot: ROOT + '/pilot',
-  mas: ROOT + '/mas',
-  bat: ROOT + '/bat',
-  add: ROOT + '/add',
-  trade: ROOT + '/trade',
-}
+const REPOS = repos(['afk', 'mas'])
 const MARK = '<!-- opsor-doc -->'
 const COLOR = 'a1a1aa'
 
