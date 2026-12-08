@@ -2,7 +2,10 @@
   "name": "readme-art",
   "private": true,
   "type": "module",
-  "description": "Renders hero banners and flow diagrams for the opsor READMEs",
-  "scripts": { "build": "node build.mjs" },
+  "description": "Renders hero banners and flow diagrams for the AFK and MAS READMEs and the profile page",
+  "scripts": {
+    "build": "node build.mjs",
+    "lint": "node --check brand.mjs && node --check build.mjs && node --check docs.mjs && node --check icon-png.mjs && node --check readmes.mjs"
+  },
   "dependencies": { "@resvg/resvg-js": "^2.6.2" }
 }
