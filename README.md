@@ -3,9 +3,9 @@
 <h1 align="center">opsor</h1>
 <p align="center">Custom software, delivered finished.</p>
 <p align="center">
-  <img src="https://img.shields.io/badge/status-open%20for%20commissions-18181b?labelColor=09090b" alt="Status: open for commissions">
-  <img src="https://img.shields.io/badge/focus-automation%20%C2%B7%20bots%20%C2%B7%20backends%20%C2%B7%20desktop-18181b?labelColor=09090b" alt="Focus: automation, bots, backends, desktop">
-  <a href="#contact"><img src="https://img.shields.io/badge/discord-opsor-18181b?labelColor=09090b" alt="Discord: opsor"></a>
+  <img src="https://img.shields.io/badge/status-open%20for%20commissions-18181b?style=flat-square&labelColor=09090b" alt="Status: open for commissions">
+  <img src="https://img.shields.io/badge/focus-automation%20%C2%B7%20bots%20%C2%B7%20backends%20%C2%B7%20desktop-18181b?style=flat-square&labelColor=09090b" alt="Focus: automation, bots, backends, desktop">
+  <a href="#contact"><img src="https://img.shields.io/badge/discord-opsor-18181b?style=flat-square&labelColor=09090b" alt="Discord: opsor"></a>
 </p>
 
 ## Overview
@@ -97,6 +97,6 @@ Yes. Live demos and walkthroughs are available on request.
 
 Describe what you need and I'll tell you what's feasible, how long it takes and what it costs.
 
-<a href="#contact"><img src="https://img.shields.io/badge/discord-opsor-18181b?labelColor=09090b" alt="Discord: opsor"></a>
+<a href="#contact"><img src="https://img.shields.io/badge/discord-opsor-18181b?style=flat-square&labelColor=09090b" alt="Discord: opsor"></a>
 
 <p align="center"><sub>opsor · Custom software on request</sub></p>
