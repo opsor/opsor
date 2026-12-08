@@ -5,7 +5,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/status-open%20for%20commissions-18181b?labelColor=09090b" alt="Status: open for commissions">
   <img src="https://img.shields.io/badge/focus-automation%20%C2%B7%20bots%20%C2%B7%20backends%20%C2%B7%20desktop-18181b?labelColor=09090b" alt="Focus: automation, bots, backends, desktop">
-  <img src="https://img.shields.io/badge/platform-Windows-18181b?labelColor=09090b" alt="Platform: Windows">
   <a href="#contact"><img src="https://img.shields.io/badge/discord-opsor-18181b?labelColor=09090b" alt="Discord: opsor"></a>
 </p>
 
@@ -17,7 +16,7 @@ Most custom software arrives half-finished: no installer, no error handling, no 
 
 | Products built | Automated tests in one | Operation | Delivery |
 | :-: | :-: | :-: | :-: |
-| **7** | **462** | **24/7**, unattended by design | **Signed** Windows installers |
+| **7** | **600+** | **24/7**, unattended by design | **Signed** Windows installers |
 
 ## Approach
 
@@ -38,15 +37,15 @@ Open to any project, as long as it is legal and does not break a platform's EULA
 
 ## Products
 
-| | Product | What it is |
-| :-: | :-- | :-- |
-| <img src="assets/logo-one.svg" width="40" alt="one logo"> | [**one**](https://github.com/opsor/one) | Every free model and the coding agents you already pay for, behind one quiet chat box. |
-| <img src="assets/logo-afk.svg" width="40" alt="AFK logo"> | **AFK** | Multi-account automation: any number of accounts from one window. Self-care, recovery, safe logout, instant alerts. |
-| <img src="assets/logo-pilot.svg" width="40" alt="pilot logo"> | [**pilot**](https://github.com/opsor/pilot) | One brain, one task queue and a desktop console for a swarm of Minecraft bots that builds a schematic layer by layer. |
-| <img src="assets/logo-mas.svg" width="40" alt="MAS logo"> | **MAS** | Team operations terminal: millisecond scheduling, encrypted credentials, tamper-evident audit ledger, 184 tests. |
-| <img src="assets/logo-bat.svg" width="40" alt="Bat logo"> | [**Bat**](https://github.com/opsor/bat) | One engine that commands a whole fleet of Minecraft bots. |
-| <img src="assets/logo-add.svg" width="40" alt="add logo"> | [**add**](https://github.com/opsor/add) | A Minecraft bot platform: plug components together, then ship them as branded, licensed Windows apps. |
-| <img src="assets/logo-trade.svg" width="40" alt="trade logo"> | [**trade**](https://github.com/opsor/trade) | Run crypto and stock trading bots against live prices with an honest paper wallet, and go live only when the numbers hold. |
+| | Product | Type | What it is |
+| :-: | :-- | :-- | :-- |
+| <img src="assets/logo-one.svg" width="40" alt="one logo"> | **one** | AI hub for Windows | Every free model and the coding agents you already pay for (Claude Code, Codex, Gemini CLI, Antigravity and more), behind one quiet chat box. Auto-routing, handover before limits, undo for agent edits and a second brain of memory and projects. |
+| <img src="assets/logo-afk.svg" width="40" alt="AFK logo"> | **AFK** | Multi-account automation | Any number of accounts from one window. Self-care, recovery, safe logout, instant alerts. |
+| <img src="assets/logo-pilot.svg" width="40" alt="pilot logo"> | **pilot** | Swarm controller | One brain, a lease-based task queue and a desktop console for a swarm of Minecraft bots that builds a schematic layer by layer. |
+| <img src="assets/logo-mas.svg" width="40" alt="MAS logo"> | **MAS** | Team operations terminal | Millisecond scheduling, encrypted credentials, tamper-evident audit ledger, 184 tests. |
+| <img src="assets/logo-bat.svg" width="40" alt="Bat logo"> | **Bat** | Fleet command console | One engine that commands a whole fleet of Minecraft bots: combat and PvP, tactical codes, a commander bot, a live 3D map and an offline simulator. |
+| <img src="assets/logo-add.svg" width="40" alt="add logo"> | **add** | Bot platform and Studio | A Minecraft bot platform: plug components together, ship them as branded, licensed Windows apps and manage every copy. |
+| <img src="assets/logo-trade.svg" width="40" alt="trade logo"> | **trade** | Trading bot platform | Grid and DCA bots on live crypto and stock prices, a paper wallet with real fees and strict risk controls; go live only when the numbers hold. |
 
 Source is private. Live demos and walkthroughs on request. Bots are for servers you own or have permission to use them on.
 
@@ -61,7 +60,7 @@ Source is private. Live demos and walkthroughs on request. Bots are for servers 
 
 | Layer | Technology |
 | :-- | :-- |
-| Languages | TypeScript, JavaScript, Rust |
+| Languages | TypeScript, JavaScript, Rust, Python |
 | Runtime | Node.js |
 | Interface | React, Tailwind, Vite |
 | Desktop | Electron, Tauri |
