@@ -1,18 +1,15 @@
-// Renders hero banners and flow diagrams for the opsor READMEs.
-// Usage: npm install && npm run build
+// Renders the hero banners and flow diagrams still used by the AFK and MAS READMEs, and the profile hero.
+// Usage: npm install && OPSOR_REPOS=<folder with the checkouts> npm run build
 import { Resvg } from '@resvg/resvg-js'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const ROOT = 'C:/Users/paylo_c3fu1jj/OneDrive/'
+const ROOT = process.env.OPSOR_REPOS
+if (!ROOT) throw new Error('Set OPSOR_REPOS to the folder that holds the product checkouts (one folder per repo)')
 const REPOS = {
-  opsor: ROOT + 'Documents/GitHub/opsor',
-  afk: ROOT + 'Documents/GitHub/afk',
-  pilot: ROOT + 'Documents/GitHub/pilot',
-  mas: ROOT + 'Desktop/mas',
-  bat: ROOT + 'Documents/GitHub/bat',
-  add: ROOT + 'Documents/GitHub/add',
-  trade: ROOT + 'Documents/GitHub/trade',
+  opsor: ROOT + '/opsor',
+  afk: ROOT + '/afk',
+  mas: ROOT + '/mas',
 }
 
 const FONT = "Segoe UI, Inter, Arial, sans-serif"
@@ -23,11 +20,7 @@ const H = 440
 const THEMES = {
   opsor: { accent: '#d4d4d8', dark: '#18181b', light: '#fafafa', label: '#09090b' },
   afk: { accent: '#d4d4d8', dark: '#18181b', light: '#fafafa', label: '#09090b' },
-  pilot: { accent: '#d4d4d8', dark: '#18181b', light: '#fafafa', label: '#09090b' },
   mas: { accent: '#d4d4d8', dark: '#18181b', light: '#fafafa', label: '#09090b' },
-  bat: { accent: '#d4d4d8', dark: '#18181b', light: '#fafafa', label: '#09090b' },
-  add: { accent: '#d4d4d8', dark: '#18181b', light: '#fafafa', label: '#09090b' },
-  trade: { accent: '#d4d4d8', dark: '#18181b', light: '#fafafa', label: '#09090b' },
 }
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -84,7 +77,6 @@ function heroFrame(t, cfg, art, glowX = 1000) {
 </svg>`
 }
 
-// ---------- art ----------
 function artAfk(t) {
   const AFK = REPOS.afk + '/docs/screenshots/'
   const img = (f) => fs.readFileSync(AFK + f).toString('base64')
@@ -98,54 +90,6 @@ function artAfk(t) {
     ${panel('shotA', 'home.png', 850, 40, 380, 835 / 1424, 0.9)}
     <rect x="684" y="136" width="532" height="292" rx="20" fill="#000" opacity="0.6"/>
     ${panel('shotB', 'monitor.png', 700, 148, 500, 1015 / 1904, 1)}
-  </g>`
-}
-
-function artAdd(t) {
-  const DIR = REPOS.add + '/docs/images/'
-  const img = (f) => fs.readFileSync(DIR + f).toString('base64')
-  const panel = (id, file, x, y, w, op) => {
-    const h = Math.round(w * 0.625)
-    return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/></clipPath>
-    <image x="${x}" y="${y}" width="${w}" height="${h}" clip-path="url(#${id})" opacity="${op}" preserveAspectRatio="none" href="data:image/png;base64,${img(file)}"/>
-    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="none" stroke="#3a3a3f" stroke-width="1.5"/>`
-  }
-  return `<g>
-    ${panel('addA', 'bot-components.png', 850, 40, 380, 0.9)}
-    <rect x="684" y="136" width="532" height="292" rx="20" fill="#000" opacity="0.6"/>
-    ${panel('addB', 'studio-product.png', 700, 148, 500, 1)}
-  </g>`
-}
-
-function artTrade(t) {
-  const px = 752, pw = 392, top = 96, ph = 200
-  const pts = Array.from({ length: 44 }, (_, i) => {
-    const v = 0.5 + 0.28 * Math.sin(i / 3.1) + 0.16 * Math.sin(i / 1.3 + 1) + 0.06 * Math.cos(i / 0.9)
-    return [px + (i / 43) * pw, top + ph - Math.max(0.04, Math.min(0.96, v)) * ph]
-  })
-  const line = pts.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ')
-  const levels = [0.16, 0.3, 0.44, 0.58, 0.72, 0.86].map((f) => top + ph * f)
-  const grid = levels.map((y, i) => `<line x1="${px}" y1="${y.toFixed(1)}" x2="${px + 444}" y2="${y.toFixed(1)}" stroke="#3f3f46" stroke-dasharray="4 5"/><text x="${px + 444}" y="${(y - 4).toFixed(1)}" text-anchor="end" font-family="${MONO}" font-size="10" fill="#6a6a6a">${(64200 - i * 450).toLocaleString('en-US')}</text>`).join('')
-  const marks = []
-  for (let i = 2; i < pts.length - 2; i++) {
-    const [x, y] = pts[i]
-    if (y > pts[i - 1][1] && y > pts[i + 1][1] && y > pts[i - 2][1] && y > pts[i + 2][1]) marks.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="#fafafa"/>`)
-    if (y < pts[i - 1][1] && y < pts[i + 1][1] && y < pts[i - 2][1] && y < pts[i + 2][1]) marks.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="#000" stroke="#fafafa" stroke-width="2"/>`)
-  }
-  const stat = (x, k, v) => `<text x="${x}" y="338" font-family="${MONO}" font-size="11" letter-spacing="1.2" fill="#6a6a6a">${k}</text><text x="${x}" y="372" font-family="${FONT}" font-size="24" font-weight="700" fill="#fff">${v}</text>`
-  return `<g>
-    <rect x="724" y="34" width="500" height="372" rx="20" fill="#0a0a0a" stroke="#262626"/>
-    <line x1="724" y1="78" x2="1224" y2="78" stroke="#1a1a1a"/>
-    <text x="752" y="62" font-family="${MONO}" font-size="14" fill="#8c8c8c">trade · BTC/USDT grid bot</text>
-    <rect x="1128" y="46" width="76" height="24" rx="12" fill="${t.dark}" stroke="${t.accent}" stroke-opacity="0.6"/>
-    <text x="1166" y="62" text-anchor="middle" font-family="${MONO}" font-size="11" font-weight="700" letter-spacing="1" fill="${t.light}">PAPER</text>
-    ${grid}
-    <polyline points="${line}" fill="none" stroke="#e4e4e7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-    ${marks.join('')}
-    <line x1="740" y1="312" x2="1208" y2="312" stroke="#1a1a1a"/>
-    ${stat(752, 'PAPER BALANCE', '10,412.60')}
-    ${stat(920, 'FEES PAID', '12.40')}
-    ${stat(1060, 'FILLS', '38')}
   </g>`
 }
 
@@ -196,40 +140,6 @@ function artMas(t) {
   </g>`
 }
 
-function artBat(t) {
-  const cx = 1000
-  const cy = 220
-  const ring = (r, n, off, size, fill, op) =>
-    Array.from({ length: n }, (_, i) => {
-      const a = ((i / n) * 360 + off) * (Math.PI / 180)
-      return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a), size, fill, op }
-    })
-  const inner = ring(100, 6, -90, 11, t.accent, 1)
-  const outer = ring(165, 12, -75, 7, '#52525b', 1)
-  const edges = inner.map((p) => `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="${t.accent}" stroke-opacity="0.45" stroke-width="1.5"/>`).join('')
-  const edges2 = outer
-    .map((p, i) => {
-      const q = inner[Math.floor(i / 2)]
-      return `<line x1="${q.x.toFixed(1)}" y1="${q.y.toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="${t.accent}" stroke-opacity="0.25" stroke-width="1.2"/>`
-    })
-    .join('')
-  const nodes = [...inner, ...outer].map((p) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.size}" fill="${p.fill}"/>`).join('')
-  return `<g>
-    <circle cx="${cx}" cy="${cy}" r="62" fill="none" stroke="#1f1f1f" stroke-dasharray="3 6"/>
-    <circle cx="${cx}" cy="${cy}" r="100" fill="none" stroke="#242424"/>
-    <circle cx="${cx}" cy="${cy}" r="165" fill="none" stroke="#1f1f1f" stroke-dasharray="3 6"/>
-    <circle cx="${cx}" cy="${cy}" r="195" fill="none" stroke="#181818"/>
-    ${edges2}${edges}${nodes}
-    <circle cx="${cx}" cy="${cy}" r="34" fill="none" stroke="${t.accent}" stroke-opacity="0.5"/>
-    <circle cx="${cx}" cy="${cy}" r="24" fill="${t.accent}"/>
-    <path d="M${cx - 12} ${cy + 6} l3 -13 l6 7 l3 -9 l3 9 l6 -7 l3 13 z" fill="#000"/>
-    <rect x="${cx + 74}" y="52" width="112" height="28" rx="14" fill="${t.dark}" stroke="${t.accent}" stroke-opacity="0.6"/>
-    <circle cx="${cx + 92}" cy="66" r="4" fill="${t.light}"/>
-    <text x="${cx + 138}" y="70" text-anchor="middle" font-family="${MONO}" font-size="12" font-weight="700" letter-spacing="1.2" fill="${t.light}">CODE RED</text>
-    <text x="${cx + 60}" y="392" font-family="${MONO}" font-size="12" letter-spacing="1" fill="#6a6a6a">30 BOTS · ONE ENGINE</text>
-  </g>`
-}
-
 function artOpsor(t) {
   const cx = 986
   const cy = 220
@@ -267,7 +177,6 @@ function artOpsor(t) {
   </g>`
 }
 
-// ---------- flow diagram ----------
 function flow(t, steps) {
   const boxW = 268
   const gap = 52
@@ -309,7 +218,6 @@ function out(repo, name, svg, keepSvg = false) {
   console.log('wrote', repo, name)
 }
 
-const logo = (r) => REPOS[r] + '/docs/brand/logo.svg'
 const only = process.argv[2]
 
 const heroes = {
@@ -329,30 +237,6 @@ const heroes = {
     logo: REPOS.mas + '/docs/brand/icon.svg',
     noRing: true,
   }, artMas(THEMES.mas), 980),
-  bat: heroFrame(THEMES.bat, {
-    title: 'Bat',
-    tagline: ['One brain.', 'A whole fleet of bots.'],
-    sub: ['Fights, flies, spars and parades under', 'a single operator console.'],
-    pillItems: ['NODE 20+', '30 BOTS / ENGINE', '11,800 CHECKS'],
-    logo: REPOS.bat + '/docs/brand/icon.svg',
-    noRing: true,
-  }, artBat(THEMES.bat), 1000),
-  add: heroFrame(THEMES.add, {
-    title: 'add',
-    tagline: ['Plug it together.', 'Ship it. Sell it.'],
-    sub: ['The Minecraft bot platform: components,', 'packages and branded, licensed apps.'],
-    pillItems: ['WINDOWS 10 | 11', 'MC JAVA 1.8 TO 1.21', '151 TESTS'],
-    logo: REPOS.add + '/docs/brand/icon.svg',
-    noRing: true,
-  }, artAdd(THEMES.add), 1000),
-  trade: heroFrame(THEMES.trade, {
-    title: 'trade',
-    tagline: ['Set the range.', 'Let the bots trade it.'],
-    sub: ['Grid and DCA bots on live prices, with', 'a paper wallet that pays real fees.'],
-    pillItems: ['WINDOWS 10 | 11', 'PAPER BY DEFAULT', '399 TESTS'],
-    logo: REPOS.trade + '/docs/brand/icon.svg',
-    noRing: true,
-  }, artTrade(THEMES.trade), 980),
   opsor: heroFrame(THEMES.opsor, {
     title: 'opsor',
     tagline: ['Software that works', 'while you don’t.'],
@@ -364,19 +248,10 @@ const heroes = {
 }
 
 const flows = {
-  add: [['Compose', 'Pick components, one folder', 'per ability'], ['Package', 'Plug them together, set up,', 'name and colour'], ['Build', 'One click makes a branded,', 'licensed .exe'], ['Sell', 'Keys per buyer, sales, updates,', 'every copy in reach']],
-  trade: [['Pick', 'A strategy and range, filled in', 'around the live price'], ['Paper trade', 'Fees, spread and slippage', 'on every fill'], ['Watch', 'Orders, fills and equity', 'as they happen'], ['Go live', 'Only after three explicit', 'switches, keys stay local']],
   afk: [['Sign in', 'Microsoft one-time code,', 'no password stored'], ['Run', 'On your PC, or 24/7', 'on a Raspberry Pi'], ['Watch', 'Home, monitor mode and', 'a page on your phone'], ['Alert', 'Urgent to low, never', 'with coordinates']],
-  pilot: [['Schematic', 'Drop a .litematic,', 'set its origin'], ['Brain', 'Task queue, leases,', 'sectors per bot'], ['Swarm', 'Bots build, restock', 'and repair together'], ['Seal', 'Every layer read back', 'before the next opens']],
   mas: [['Watch', 'Targets, countdowns', 'and auto-queue rules'], ['Arm', 'NTP-corrected timing,', 'explicit confirmation'], ['Execute', 'Scheduled to the', 'millisecond, per account'], ['Record', 'Results, profit and loss,', 'hash-chained audit']],
-  bat: [['Order bar', 'Typed or spoken,', 'English and German'], ['Brain', 'Parser, nine codes,', 'commander bot'], ['Fleet', 'Up to 30 bots on', 'one engine'], ['Console', 'Live 3D map and', 'per-bot fight cards']],
 }
 
 for (const k of Object.keys(heroes)) if (!only || only === k) out(k, 'hero', heroes[k])
 for (const k of Object.keys(flows)) if (!only || only === k) out(k, 'flow', flow(THEMES[k], flows[k]))
 
-// Pilot keeps its own layered-grid banner as the hero
-if (!only || only === 'pilot') {
-  const b = fs.readFileSync(REPOS.pilot + '/docs/media/banner.svg', 'utf8').replace(/#e0a030/gi, '#e4e4e7')
-  out('pilot', 'hero', b)
-}

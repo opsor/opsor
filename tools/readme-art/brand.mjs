@@ -4,14 +4,15 @@ import { Resvg } from '@resvg/resvg-js'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const ROOT = 'C:/Users/paylo_c3fu1jj/OneDrive/'
+const ROOT = process.env.OPSOR_REPOS
+if (!ROOT) throw new Error('Set OPSOR_REPOS to the folder that holds the product checkouts (one folder per repo)')
 const REPOS = {
-  opsor: ROOT + 'Documents/GitHub/opsor',
-  pilot: ROOT + 'Documents/GitHub/pilot',
-  mas: ROOT + 'Desktop/mas',
-  bat: ROOT + 'Documents/GitHub/bat',
-  add: ROOT + 'Documents/GitHub/add',
-  trade: ROOT + 'Documents/GitHub/trade',
+  opsor: ROOT + '/opsor',
+  pilot: ROOT + '/pilot',
+  mas: ROOT + '/mas',
+  bat: ROOT + '/bat',
+  add: ROOT + '/add',
+  trade: ROOT + '/trade',
 }
 
 // Marks are drawn in a 64 x 64 box, white, like AFK's logo.svg.

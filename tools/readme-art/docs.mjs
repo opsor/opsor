@@ -6,14 +6,15 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { execSync } from 'node:child_process'
 
-const ROOT = 'C:/Users/paylo_c3fu1jj/OneDrive/'
+const ROOT = process.env.OPSOR_REPOS
+if (!ROOT) throw new Error('Set OPSOR_REPOS to the folder that holds the product checkouts (one folder per repo)')
 const REPOS = {
-  afk: ROOT + 'Documents/GitHub/afk',
-  pilot: ROOT + 'Documents/GitHub/pilot',
-  mas: ROOT + 'Desktop/mas',
-  bat: ROOT + 'Documents/GitHub/bat',
-  add: ROOT + 'Documents/GitHub/add',
-  trade: ROOT + 'Documents/GitHub/trade',
+  afk: ROOT + '/afk',
+  pilot: ROOT + '/pilot',
+  mas: ROOT + '/mas',
+  bat: ROOT + '/bat',
+  add: ROOT + '/add',
+  trade: ROOT + '/trade',
 }
 const MARK = '<!-- opsor-doc -->'
 const COLOR = 'a1a1aa'
